@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>interface</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Ojuju:wght@200..800&display=swap');
+body{
+    background-color: rgb(248, 234, 214);
+
+}
+
+
+*{
+    margin: 0px;
+    padding: 0px;
+}
+
+nav{
+    font-family: "Ojuju", sans-serif;
+    height: 73px;
+    background-color: rgb(11, 11, 11);
+    color:white ;
+    
+}
+
+nav ul li{
+    padding: 0 12px;
+}
+
+nav ul{
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+}
+
+.brand{
+    display: flex;
+    align-items: center;
+    font-weight: bolder;
+    font-size: 1.3rem;
+}
+
+.container{
+    font-family: "Ojuju", sans-serif;
+    min-height: 66vh;
+    background-color: black;
+    color: azure;
+    display: flex;
+    margin: 23px auto;
+    width: 80%;
+    border-radius: 12px;
+    padding: 34px;
+    background: url('https://wallpaperaccess.com/full/4549365.jpg');
+    font-size: larger;
+
+    
+}
+
+.bottom{
+    position: sticky;
+    height: 100px;
+    background-color: black;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: azure;
+    flex-direction: column;
+}
+
+.icons{
+    display: flex;
+    align-items: center;
+    font-weight: bolder;
+    font-size: 1.3rem;
+    list-style-type: none;
+    padding: 0 12px;
+
+}
+
+.item{
+    
+    display: flex;
+    
+    background-color: white;
+    
+    color: black;
+    margin: 18px 0;
+    justify-content: center;
+    align-items: center;
+    border-radius: 33px;
+    font:larger;
+    
+
+}
+.icons li {
+  display: inline;
+  margin-right: 20px; /* Adjust this value as needed to control the space */
+}
+
+
+
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li class="brand">Attenda</li>
+            <li>Home</li>
+            <li>About</li>
+            
+        </ul>
+    </nav>
+
+    <div class="container">
+    
+     <div class="list">
+        <h1></h1>
+        <div>
+           
+            <h1>.:::::MENU:::::.</h1>
+            <div class="item bg-gradient-to-r from-purple-500 to-indigo-500 ">
+            <form action="/attendance_taker" method="post">
+               <button type="submit">Take attendance</button></form></div>
+
+
+            <div class="item bg-gradient-to-r from-blue-500 to-indigo-500 ">
+            <button id="shiftButton" > <a href="\index.html">  View attendance </a></button></div>
+
+
+            <div class="item bg-gradient-to-r from-red-500 to-indigo-500">
+                <form action="/features_extraction_to_csv" method="post">
+            <button type="submit">New student</button></form></div>
+
+
+            <div class="item bg-gradient-to-r from-green-500 to-indigo-500">
+                <form action="/get_faces_from_camera_tkinter" method="post">
+            <button type="submit">Enroll data</button></form></div>
+            
+        </div>
+     </div>
+     <div class="songbanner"></div>
+    </div>
+
+
+    <div class="bottom">
+    
+        <div class="icons">
+            <li>INNOVATERS ::<li>
+            <li>Rishav gupta</li>
+            <li>Rishabh Kr Mandal</li>
+            <li>Subham kumar</li>
+            <li>Shadab aakram</li>
+        </div>
+    </div>
+    
+    <script>
+        function sendRequest(scriptName) {
+    fetch('/run/' + scriptName)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.text();
+        })
+        .then(data => console.log(data))
+        .catch(error => console.error('Error:', error));
+
+        
+}
+
+
+document.getElementById('shiftButton').addEventListener('click', function() {
+            // Assuming you want to redirect the entire page to localhost:5000
+            window.location.href = 'http://localhost:5000';
+        });
+    </script>
+
+ 
+</body>
+</html>
